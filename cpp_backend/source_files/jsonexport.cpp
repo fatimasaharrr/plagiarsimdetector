@@ -12,6 +12,7 @@ void exportDocumentsToJSON(const vector<Student>& students, const string& filena
     for (size_t i = 0; i < students.size(); ++i) {
         json doc_json;
         doc_json["id"] = static_cast<int>(i);
+        doc_json["name"] = students[i].getName();
         doc_json["content"] = students[i].getSubmission().getContent();
         j_array.push_back(doc_json);
     }

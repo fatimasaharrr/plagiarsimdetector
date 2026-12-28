@@ -59,7 +59,7 @@ This is a lightweight lexical baseline. It can miss paraphrases and can score co
 
 ## C++ demo (Windows)
 
-The Visual Studio solution is `plagiarisim detector.sln`. Open it with Visual Studio 2022 and install the **Desktop development with C++** workload. Install Python dependencies using the Quick start above, then set `plagiarisimBackend` as the startup project and run the x64 configuration. The demo calls the Python analyzer on the sample data and prints the imported scores.
+The Visual Studio solution is `plagiarisim detector.sln`. Open it with Visual Studio 2022 and install the **Desktop development with C++** workload. Install Python dependencies using the Quick start above, then set `plagiarisimBackend` as the startup project and run the x64 configuration. The console asks for paths to two text files, reads them, passes their contents to the Python analyzer, and prints the similarity score. Use full paths if your files are outside the project folder.
 
 You can also run the analyzer directly by passing its script path from another working directory; Visual Studio is only needed for the C++ demo.
 
