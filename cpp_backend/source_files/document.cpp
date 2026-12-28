@@ -1,6 +1,7 @@
 #include "../header_files/Document.h"
 #include <sstream>
 #include <algorithm>
+#include <cctype>
 
 Document::Document() : title(""), content("") {}
 
@@ -29,8 +30,12 @@ void Document::tokenize() {
     string word;
     while (iss >> word) {
         // Optional: clean punctuation
-        word.erase(remove_if(word.begin(), word.end(), ::ispunct), word.end());
-        transform(word.begin(), word.end(), word.begin(), ::tolower);
+        word.erase(remove_if(word.begin(), word.end(), [](unsigned char character) {
+            return std::ispunct(character) != 0;
+        }), word.end());
+        transform(word.begin(), word.end(), word.begin(), [](unsigned char character) {
+            return static_cast<char>(std::tolower(character));
+        });
         tokens.push_back(word);
     }
 }

@@ -68,3 +68,11 @@ Thumbs.db
 # ===============================
 .env
 .env.local
+
+# The old duplicate backend is retained locally for reference, not for this repo.
+/plagiarisimBackend/
+
+# Virtual environments and generated comparison output
+.venv/
+similarity_scores.json
+documents.json

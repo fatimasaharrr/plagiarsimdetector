@@ -1,5 +1,6 @@
 #include "../header_files/Result.h"
 #include <sstream>
+#include <iomanip>
 
 Result::Result() : studentIndex1(-1), studentIndex2(-1), similarityScore(0.0) {}
 
@@ -29,8 +30,8 @@ double Result::getScore() const {
 
 string Result::toString() const {
     ostringstream oss;
-    oss << "Student " << studentIndex1 << " vs Student " << studentIndex2
-        << " -> Similarity: " << similarityScore;
+    oss << "Document " << studentIndex1 + 1 << " vs Document " << studentIndex2 + 1
+        << " -> Similarity: " << fixed << setprecision(2) << similarityScore * 100 << "%";
     return oss.str();
 }
 

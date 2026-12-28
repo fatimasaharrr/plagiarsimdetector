@@ -1,0 +1,17 @@
+[
+  {
+    "id": 0,
+    "name": "Submission A",
+    "content": "A plagiarism detector can compare student submissions by representing each document as weighted word features. Cosine similarity measures how closely two document vectors point in the same direction."
+  },
+  {
+    "id": 1,
+    "name": "Submission B",
+    "content": "This text similarity tool compares student submissions. It represents each document using weighted words, then uses cosine similarity to estimate how closely the documents match."
+  },
+  {
+    "id": 2,
+    "name": "Submission C",
+    "content": "Ocean currents move heat around the planet. Marine ecosystems depend on changing water temperatures, sunlight, and nutrients carried through the sea."
+  }
+]

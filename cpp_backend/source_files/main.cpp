@@ -1,51 +1,41 @@
 #include <iostream>
-#include <cstdlib> // for system()
+#include <cstdlib>
+#include <tuple>
+#include <utility>
+#include <vector>
 #include "../header_files/document.h"
-#include "../header_files/Student.h"
-#include "../header_files/Result.h"
-#include "../header_files/JSONExport.h"
-#include "../header_files/JSONImport.h"
+#include "../header_files/student.h"
+#include "../header_files/result.h"
+#include "../header_files/jsonimport.h"
 #include "../header_files/plagiarism.h"
 
 int main() {
-    // 1. Initialize your Plagiarism Detector and Students
     PlagiarismDetector detector;
-
-    // Creating two example documents
-    Document doc1("Doc 1", "This is the first document. It has some content.");
-    doc1.tokenize(); // Tokenize to prepare for plagiarism detection
-    Student student1("Alice", "S101", doc1); // Create a student with a document
-
-    Document doc2("Doc 2", "This document is quite similar to the first one.");
-    doc2.tokenize(); // Tokenize
-    Student student2("Bob", "S102", doc2); // Another student with a document
-
-    // Add students to the plagiarism detector
-    detector.addStudent(student1);
-    detector.addStudent(student2);
-
-    // 2. Export documents to JSON (so Python can read it)
-    exportDocumentsToJSON(detector.getStudents(), "documents.json");
-
-    
-    // 5. Run Python plagiarism detection script
-    int result = system("python \"../plagiarisimFrontend/plagiarism_detector.py\"");
-   
-    if (result != 0) {
-        std::cerr << "❌ Error: Python script failed!" << std::endl;
+    const int exitCode = std::system(
+        "python ../plagiarisimFrontend/plagiarism_detector.py ../data/sample_documents.json similarity_scores.json"
+    );
+    if (exitCode != 0) {
+        std::cerr << "Could not run the Python detector. Install requirements and ensure Python is on PATH.\n";
         return 1;
     }
 
-
-
-    // 4. Load the similarity results back from the generated JSON file
-    std::vector<std::tuple<int, int, double>> importedResults = JSONImport::importSimilarityScores("similarity_scores.json");
-
-
-    // 5. Print the plagiarism detection results
-    for (const Result& r : detector.getResults()) {
-        std::cout << r.toString() << std::endl; // Assuming you have a `toString()` method
+    const auto importedResults = JSONImport::importSimilarityScores("similarity_scores.json");
+    if (importedResults.empty()) {
+        std::cerr << "No comparison results were loaded. Check the input documents.\n";
+        return 1;
     }
 
+    std::vector<std::pair<int, int>> pairs;
+    std::vector<double> scores;
+    for (const auto& item : importedResults) {
+        pairs.emplace_back(std::get<0>(item), std::get<1>(item));
+        scores.push_back(std::get<2>(item));
+    }
+    detector.loadFromPythonScores(pairs, scores);
+
+    std::cout << "\nC++ demo: Python similarity results\n";
+    for (const Result& r : detector.getResults()) {
+        std::cout << r.toString() << std::endl;
+    }
     return 0;
 }

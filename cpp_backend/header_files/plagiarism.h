@@ -2,6 +2,7 @@
 #define PLAGIARISMDETECTOR_H
 
 #include <vector>
+#include <utility>
 #include "Student.h"
 #include "Result.h"
 
@@ -18,7 +19,6 @@ public:
     void addStudent(const Student& student);
     vector<Student> getStudents() const;
 
-    void computePlagiarism();  // Will link to ML logic
     vector<Result> getResults() const;
 
     void loadFromPythonScores(const vector<pair<int, int>>& studentPairs,
