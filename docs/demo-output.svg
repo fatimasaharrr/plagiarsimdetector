@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="650" viewBox="0 0 1200 650" role="img" aria-labelledby="title description">
+  <title id="title">Plagiarism Detector sample console output</title>
+  <desc id="description">A terminal-style preview showing two text files compared and a 71.68 percent TF-IDF cosine similarity result.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#10182b"/>
+      <stop offset="1" stop-color="#18243a"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#4ee1b3"/>
+      <stop offset="1" stop-color="#52b6ff"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="650" rx="28" fill="url(#bg)"/>
+  <circle cx="64" cy="54" r="8" fill="#ff6c70"/>
+  <circle cx="92" cy="54" r="8" fill="#ffc45d"/>
+  <circle cx="120" cy="54" r="8" fill="#4ee1b3"/>
+  <text x="600" y="61" text-anchor="middle" fill="#9aabc3" font-family="Segoe UI, Arial, sans-serif" font-size="18">PLAGIARISM DETECTOR  /  SAMPLE RUN</text>
+  <rect x="44" y="92" width="1112" height="510" rx="18" fill="#0a1020" stroke="#2c3a52" stroke-width="2"/>
+  <text x="78" y="150" fill="#8ca1bc" font-family="Consolas, 'Courier New', monospace" font-size="19">C++ console  ·  Python + scikit-learn</text>
+  <text x="78" y="210" fill="#4ee1b3" font-family="Consolas, 'Courier New', monospace" font-size="21">Enter path to first text file:</text>
+  <text x="471" y="210" fill="#f0f5ff" font-family="Consolas, 'Courier New', monospace" font-size="21">data\doc1.txt</text>
+  <text x="78" y="254" fill="#4ee1b3" font-family="Consolas, 'Courier New', monospace" font-size="21">Enter path to second text file:</text>
+  <text x="495" y="254" fill="#f0f5ff" font-family="Consolas, 'Courier New', monospace" font-size="21">data\doc2.txt</text>
+  <line x1="78" y1="291" x2="1122" y2="291" stroke="#25324a" stroke-width="2"/>
+  <text x="78" y="338" fill="#52b6ff" font-family="Consolas, 'Courier New', monospace" font-size="21">Compared 2 documents (1 pair).</text>
+  <text x="78" y="380" fill="#d8e2f1" font-family="Consolas, 'Courier New', monospace" font-size="19">Similarity results (highest first)</text>
+  <text x="78" y="415" fill="#63758f" font-family="Consolas, 'Courier New', monospace" font-size="17">──────────────────────────────────────────────────────────</text>
+  <text x="78" y="462" fill="#f0f5ff" font-family="Consolas, 'Courier New', monospace" font-size="20">data\doc1.txt  vs  data\doc2.txt</text>
+  <text x="1118" y="462" text-anchor="end" fill="#4ee1b3" font-family="Consolas, 'Courier New', monospace" font-size="24" font-weight="700">71.68%</text>
+  <rect x="78" y="500" width="1040" height="12" rx="6" fill="#233047"/>
+  <rect x="78" y="500" width="745" height="12" rx="6" fill="url(#accent)"/>
+  <text x="78" y="558" fill="#8ca1bc" font-family="Consolas, 'Courier New', monospace" font-size="17">TF-IDF vectors  →  cosine similarity  →  score returned to C++</text>
+  <text x="78" y="587" fill="#60738d" font-family="Segoe UI, Arial, sans-serif" font-size="14">Sample output preview. Similarity is a signal for review, not proof of plagiarism.</text>
+</svg>
